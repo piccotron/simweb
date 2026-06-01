@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Respuesta y Renderizado HTML5 – SimWeb</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="../index.html">
+        <img src="../img/logo.svg" alt="SimulaWeb - Inicio del simulador educativo">
+      </a>
+      <ul>
+        <li><a href="../index.html">01 · URL</a></li>
+        <li><a href="http-request.html">02 · HTTP Request</a></li>
+        <li><a href="servidor.html">03 · Servidor</a></li>
+        <li><a href="respuesta.html">04 · Respuesta HTML5</a></li>
+        <li><a href="ejemplo.html">05 · Ejemplo práctico</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section>
+      <span>Paso 04 de 05</span>
+      <h1>Respuesta y Renderizado HTML5</h1>
+      <p>
+        El navegador recibe el HTML y lo interpreta paso a paso. HTML5 introdujo
+        etiquetas semánticas que le dan significado real a la estructura del documento.
+      </p>
+    </section>
+
+    <figure>
+      <img src="../img/renderizado.svg"
+           alt="Diagrama de las 5 fases del renderizado del navegador: descarga HTML, construcción del DOM, CSSOM, Render Tree y Paint en pantalla">
+      <figcaption>Figura 4 — Pipeline del navegador: de bytes HTML a píxeles en pantalla</figcaption>
+    </figure>
+
+    <section>
+      <h2>Etiquetas semánticas de HTML5</h2>
+
+      <article>
+        <p>
+          Las etiquetas semánticas le dan <strong>significado</strong> al contenido,
+          no solo presentación visual. Ayudan a los motores de búsqueda, lectores
+          de pantalla y otros navegadores a entender qué representa cada parte del documento.
+        </p>
+
+        <h3>Listado de etiquetas semánticas principales</h3>
+
+        <ul>
+          <li><code>&lt;header&gt;</code> — Encabezado de la página o de una sección. Contiene logotipo, título, navegación.</li>
+          <li><code>&lt;nav&gt;</code> — Bloque de enlaces de navegación principal o secundaria del sitio.</li>
+          <li><code>&lt;main&gt;</code> — Contenido principal y único del documento. Solo debe aparecer una vez por página.</li>
+          <li><code>&lt;article&gt;</code> — Contenido independiente y reutilizable: post de blog, noticia, comentario.</li>
+          <li><code>&lt;section&gt;</code> — Sección temática del documento, generalmente con un encabezado propio.</li>
+          <li><code>&lt;aside&gt;</code> — Contenido relacionado secundario: barra lateral, datos adicionales, avisos.</li>
+          <li><code>&lt;footer&gt;</code> — Pie de página o de sección: copyright, enlaces legales, información de contacto.</li>
+          <li><code>&lt;figure&gt;</code> — Contenido multimedia autónomo (imagen, gráfico) con leyenda opcional.</li>
+          <li><code>&lt;figcaption&gt;</code> — Leyenda o descripción del elemento <code>&lt;figure&gt;</code>.</li>
+          <li><code>&lt;time&gt;</code> — Fecha u hora con el atributo <code>datetime</code> legible por máquinas.</li>
+          <li><code>&lt;mark&gt;</code> — Texto resaltado o relevante en el contexto actual de lectura.</li>
+          <li><code>&lt;address&gt;</code> — Información de contacto del autor o propietario del documento.</li>
+        </ul>
+      </article>
+    </section>
+
+    <figure>
+      <img src="../img/semantica-html.svg"
+           alt="Maqueta de una página HTML5 con cada etiqueta semántica señalada: header en la parte superior, nav debajo, main en el centro con article y section, aside lateral y footer en la parte inferior">
+      <figcaption>Figura 5 — Distribución de etiquetas semánticas en una página HTML5</figcaption>
+    </figure>
+
+    <section>
+      <h2>Semántico vs no semántico</h2>
+
+      <article aria-labelledby="diferencias">
+        <h2 id="diferencias" hidden>Diferencias</h2>
+        <div>
+          <table>
+            <caption>Tabla 5 — Diferencia entre etiquetas HTML4 genéricas y HTML5 semánticas</caption>
+            <thead>
+              <tr>
+                <th>Sin semántica (HTML4)</th>
+                <th>Con semántica (HTML5)</th>
+                <th>Beneficio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>&lt;div id="header"&gt;</code></td>
+                <td><code>&lt;header&gt;</code></td>
+                <td>Buscadores y lectores de pantalla identifican el encabezado</td>
+              </tr>
+              <tr>
+                <td><code>&lt;div id="nav"&gt;</code></td>
+                <td><code>&lt;nav&gt;</code></td>
+                <td>Usuarios de teclado pueden saltar directamente al menú</td>
+              </tr>
+              <tr>
+                <td><code>&lt;div id="content"&gt;</code></td>
+                <td><code>&lt;main&gt;</code></td>
+                <td>Google identifica con precisión el contenido principal</td>
+              </tr>
+              <tr>
+                <td><code>&lt;div class="post"&gt;</code></td>
+                <td><code>&lt;article&gt;</code></td>
+                <td>Permite rich snippets (fragmentos enriquecidos) en buscadores</td>
+              </tr>
+              <tr>
+                <td><code>&lt;div id="footer"&gt;</code></td>
+                <td><code>&lt;footer&gt;</code></td>
+                <td>Estructura clara para accesibilidad, SEO y scraping</td>
+              </tr>
+              <tr>
+                <td><code>&lt;span class="fecha"&gt;</code></td>
+                <td><code>&lt;time datetime="2025-05-29"&gt;</code></td>
+                <td>Las máquinas procesan fechas correctamente y sin ambigüedad</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <h2>Estructura HTML5 semántica correcta</h2>
+
+      <article aria-labelledby="declaracion">
+        <h2 id="declaracion" hidden>Declaración</h2>
+        <pre><code><span>&lt;!-- Declaración DOCTYPE: obligatoria en HTML5 --&gt;</span>
+<span>&lt;!DOCTYPE html&gt;</span>
+<span>&lt;html</span> <span>lang</span>=<span>"es"</span><span>&gt;</span>
+<span>&lt;head&gt;</span>
+  <span>&lt;meta</span> <span>charset</span>=<span>"UTF-8"</span><span>&gt;</span>
+  <span>&lt;meta</span> <span>name</span>=<span>"viewport"</span> <span>content</span>=<span>"width=device-width, initial-scale=1.0"</span><span>&gt;</span>
+  <span>&lt;title&gt;</span>Mi Página Semántica<span>&lt;/title&gt;</span>
+<span>&lt;/head&gt;</span>
+<span>&lt;body&gt;</span>
+
+  <span>&lt;header&gt;</span>
+    <span>&lt;h1&gt;</span>Título principal<span>&lt;/h1&gt;</span>
+    <span>&lt;nav</span> <span>aria-label="Menú principal"&gt;</span>
+      <span>&lt;ul&gt;</span>
+        <span>&lt;li&gt;&lt;a</span> <span>href="index.html"&gt;Inicio&lt;/a&gt;&lt;/li&gt;</span>
+      <span>&lt;/ul&gt;</span>
+    <span>&lt;/nav&gt;</span>
+  <span>&lt;/header&gt;</span>
+
+  <span>&lt;main&gt;</span>
+    <span>&lt;article&gt;</span>
+      <span>&lt;h2&gt;</span>Título del artículo<span>&lt;/h2&gt;</span>
+      <span>&lt;p&gt;</span>Contenido del artículo...<span>&lt;/p&gt;</span>
+      <span>&lt;figure&gt;</span>
+        <span>&lt;img</span> <span>src</span>=<span>"img/foto.jpg"</span> <span>alt</span>=<span>"Descripción de la imagen"</span><span>&gt;</span>
+        <span>&lt;figcaption&gt;</span>Leyenda de la imagen<span>&lt;/figcaption&gt;</span>
+      <span>&lt;/figure&gt;</span>
+    <span>&lt;/article&gt;</span>
+    <span>&lt;aside&gt;</span>
+      <span>&lt;p&gt;</span>Información relacionada...<span>&lt;/p&gt;</span>
+    <span>&lt;/aside&gt;</span>
+  <span>&lt;/main&gt;</span>
+
+  <span>&lt;footer&gt;</span>
+    <span>&lt;p&gt;</span>&amp;copy; 2025 Mi Sitio<span>&lt;/p&gt;</span>
+  <span>&lt;/footer&gt;</span>
+
+<span>&lt;/body&gt;</span>
+<span>&lt;/html&gt;</span></code></pre>
+
+        <aside>
+          <strong>Regla de oro</strong>
+          Usa etiquetas semánticas siempre que el contenido tenga un significado específico.
+          Solo usa <code>&lt;div&gt;</code> cuando ninguna etiqueta semántica aplique
+          y únicamente lo necesites para agrupar elementos con fines de maquetación CSS.
+        </aside>
+      </article>
+    </section>
+
+    <section>
+      <h2>Fases del renderizado del navegador</h2>
+
+      <article aria-labelledby="fases">
+        <h2 id="fases" hidden>Fases del renderizado</h2>
+        <ol>
+          <li>
+            <strong>Parsing HTML → DOM:</strong> el motor del navegador lee el HTML byte a byte y construye el árbol DOM (Document Object Model).
+          </li>
+          <li>
+            <strong>Parsing CSS → CSSOM:</strong> los archivos CSS se descargan y procesan para construir el CSS Object Model.
+          </li>
+          <li>
+            <strong>Construcción del Render Tree:</strong> DOM y CSSOM se combinan; solo los nodos visibles forman parte del árbol de renderizado.
+          </li>
+          <li>
+            <strong>Layout (Reflow):</strong> el navegador calcula la posición y tamaño exacto de cada elemento en pantalla.
+          </li>
+          <li>
+            <strong>Paint:</strong> los píxeles se dibujan en capas (layers) de atrás hacia adelante.
+          </li>
+          <li>
+            <strong>Compositing:</strong> la GPU combina las capas para mostrar la imagen final al usuario.
+          </li>
+        </ol>
+      </article>
+    </section>
+
+    <nav>
+      <a href="servidor.html">← Anterior: Servidor</a>
+      <a href="ejemplo.html"></a>
+    </nav>
+
+  </main>
+
+  <footer>
+    <p>
+      Elaborado por José David Yerovi · Simulador Educativo · Desarrollo Web · UTPL &nbsp;|&nbsp;
+      <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">Validar con W3C</a>
+    </p>
+  </footer>
+
+</body>
+</html>

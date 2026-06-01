@@ -1,0 +1,69 @@
+<svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg" style="background:#0a0e1a;border-radius:10px;">
+  <defs>
+    <marker id="ra" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#00d4ff"/></marker>
+  </defs>
+  <!-- Step boxes with arrows -->
+  <!-- 1 HTML -->
+  <rect x="20" y="70" width="110" height="120" rx="8" fill="#111827" stroke="#00d4ff" stroke-width="1.5"/>
+  <text x="75" y="98" font-family="monospace" font-size="9" fill="#00d4ff" text-anchor="middle">1. HTML</text>
+  <text x="75" y="114" font-family="sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Descarga</text>
+  <text x="75" y="126" font-family="sans-serif" font-size="8" fill="#64748b" text-anchor="middle">el HTML</text>
+  <rect x="33" y="135" width="84" height="6" rx="3" fill="#1a2235"/>
+  <rect x="33" y="147" width="60" height="6" rx="3" fill="#1a2235"/>
+  <rect x="33" y="159" width="70" height="6" rx="3" fill="#1a2235"/>
+  <text x="75" y="183" font-family="monospace" font-size="8" fill="#475569" text-anchor="middle">.html</text>
+  <line x1="133" y1="130" x2="165" y2="130" stroke="#00d4ff" stroke-width="2" marker-end="url(#ra)"/>
+  <!-- 2 Parse -->
+  <rect x="168" y="70" width="110" height="120" rx="8" fill="#111827" stroke="#a78bfa" stroke-width="1.5"/>
+  <text x="223" y="98" font-family="monospace" font-size="9" fill="#a78bfa" text-anchor="middle">2. PARSE</text>
+  <text x="223" y="114" font-family="sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Construye</text>
+  <text x="223" y="126" font-family="sans-serif" font-size="8" fill="#64748b" text-anchor="middle">el DOM</text>
+  <rect x="185" y="135" width="76" height="40" rx="4" fill="#0a0e1a" stroke="#1a2235"/>
+  <text x="223" y="150" font-family="monospace" font-size="7" fill="#a78bfa" text-anchor="middle">html</text>
+  <text x="210" y="163" font-family="monospace" font-size="7" fill="#a78bfa">head body</text>
+  <text x="223" y="183" font-family="monospace" font-size="8" fill="#475569" text-anchor="middle">DOM Tree</text>
+  <line x1="281" y1="130" x2="313" y2="130" stroke="#00d4ff" stroke-width="2" marker-end="url(#ra)"/>
+  <!-- 3 CSS -->
+  <rect x="316" y="70" width="110" height="120" rx="8" fill="#111827" stroke="#10b981" stroke-width="1.5"/>
+  <text x="371" y="98" font-family="monospace" font-size="9" fill="#10b981" text-anchor="middle">3. CSS</text>
+  <text x="371" y="114" font-family="sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Construye</text>
+  <text x="371" y="126" font-family="sans-serif" font-size="8" fill="#64748b" text-anchor="middle">el CSSOM</text>
+  <rect x="330" y="135" width="82" height="40" rx="4" fill="#0a0e1a" stroke="#1a2235"/>
+  <text x="371" y="150" font-family="monospace" font-size="7" fill="#10b981" text-anchor="middle">body {</text>
+  <text x="371" y="162" font-family="monospace" font-size="7" fill="#64748b" text-anchor="middle">color: #fff</text>
+  <text x="371" y="183" font-family="monospace" font-size="8" fill="#475569" text-anchor="middle">CSSOM</text>
+  <line x1="429" y1="130" x2="461" y2="130" stroke="#00d4ff" stroke-width="2" marker-end="url(#ra)"/>
+  <!-- 4 Render Tree -->
+  <rect x="464" y="70" width="110" height="120" rx="8" fill="#111827" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="519" y="98" font-family="monospace" font-size="9" fill="#f59e0b" text-anchor="middle">4. RENDER</text>
+  <text x="519" y="110" font-family="sans-serif" font-size="8" fill="#64748b" text-anchor="middle">Combina</text>
+  <text x="519" y="122" font-family="sans-serif" font-size="8" fill="#64748b" text-anchor="middle">DOM+CSSOM</text>
+  <rect x="478" y="130" width="82" height="40" rx="4" fill="#1a2235"/>
+  <rect x="484" y="136" width="60" height="8" rx="2" fill="#243048"/>
+  <rect x="484" y="150" width="44" height="8" rx="2" fill="#243048"/>
+  <rect x="484" y="164" width="52" height="8" rx="2" fill="#243048"/>
+  <text x="519" y="183" font-family="monospace" font-size="8" fill="#475569" text-anchor="middle">Render Tree</text>
+  <line x1="577" y1="130" x2="609" y2="130" stroke="#00d4ff" stroke-width="2" marker-end="url(#ra)"/>
+  <!-- 5 Paint -->
+  <rect x="612" y="70" width="160" height="120" rx="8" fill="#111827" stroke="#f87171" stroke-width="1.5"/>
+  <text x="692" y="98" font-family="monospace" font-size="9" fill="#f87171" text-anchor="middle">5. PAINT &amp; DISPLAY</text>
+  <rect x="626" y="108" width="132" height="66" rx="5" fill="#0a0e1a" stroke="#243048"/>
+  <rect x="632" y="114" width="120" height="14" rx="3" fill="#1a2235"/>
+  <rect x="632" y="132" width="80" height="8" rx="3" fill="#1a2235"/>
+  <rect x="632" y="144" width="100" height="8" rx="3" fill="#1a2235"/>
+  <rect x="632" y="156" width="90" height="8" rx="3" fill="#1a2235"/>
+  <text x="692" y="183" font-family="monospace" font-size="8" fill="#475569" text-anchor="middle">Pixels en pantalla</text>
+  <!-- Timeline bar -->
+  <rect x="20" y="215" width="752" height="20" rx="4" fill="#111827" stroke="#243048"/>
+  <rect x="20" y="215" width="150" height="20" rx="4" fill="rgba(0,212,255,.2)"/>
+  <rect x="170" y="215" width="150" height="20" rx="0" fill="rgba(124,58,237,.2)"/>
+  <rect x="320" y="215" width="150" height="20" rx="0" fill="rgba(16,185,129,.2)"/>
+  <rect x="470" y="215" width="150" height="20" rx="0" fill="rgba(245,158,11,.2)"/>
+  <rect x="620" y="215" width="152" height="20" rx="4" fill="rgba(239,68,68,.2)"/>
+  <text x="95" y="229" font-family="monospace" font-size="8" fill="#00d4ff" text-anchor="middle">~5ms</text>
+  <text x="245" y="229" font-family="monospace" font-size="8" fill="#a78bfa" text-anchor="middle">~10ms</text>
+  <text x="395" y="229" font-family="monospace" font-size="8" fill="#10b981" text-anchor="middle">~8ms</text>
+  <text x="545" y="229" font-family="monospace" font-size="8" fill="#f59e0b" text-anchor="middle">~3ms</text>
+  <text x="696" y="229" font-family="monospace" font-size="8" fill="#f87171" text-anchor="middle">~15ms</text>
+  <text x="400" y="255" font-family="sans-serif" font-size="9" fill="#475569" text-anchor="middle">Timeline aproximado del proceso de renderizado (varía según el navegador y la complejidad del documento)</text>
+</svg>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio: ¿Qué ocurre al ingresar una URL? – SimWeb</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+
+<header>
+  <nav>
+    <a href="index.html">
+      <img src="img/logo.svg" alt="SimulaWeb - Inicio del simulador educativo">
+    </a>
+    <ul>
+      <li><a href="index.html">01 · URL</a></li>
+      <li><a href="pages/http-request.html">02 · HTTP Request</a></li>
+      <li><a href="pages/servidor.html">03 · Servidor</a></li>
+      <li><a href="pages/respuesta.html">04 · Respuesta HTML5</a></li>
+      <li><a href="pages/ejemplo.html">05 · Ejemplo práctico</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+
+  <section>
+    <span>Paso 01 de 05</span>
+    <h1>¿Qué ocurre al ingresar una URL?</h1>
+    <p>
+      Cada vez que escribes una dirección en el navegador se desencadena
+      un proceso de varios pasos. Aquí comienza el viaje de la web.
+    </p>
+  </section>
+
+  <figure>
+    <img src="img/url-flow.svg" alt="Diagrama del flujo: usuario escribe URL, el navegador consulta el DNS, se resuelve la IP, se realiza la conexión TCP y el servidor devuelve la respuesta HTTP">
+    <figcaption>Figura 1 — Flujo completo: URL → DNS → TCP → Servidor → Respuesta HTTP</figcaption>
+  </figure>
+
+  <section>
+    <h2>Anatomía de una URL</h2>
+
+    <article>
+      <h3>Partes de una URL completa</h3>
+      <pre><code><span>https://www.ejemplo.com:443/pagina/index.html?id=5#seccion</span>
+  │─────│  │──────────────────│  │──│  │──────────────────│  │────│  │──────│
+Protocolo   Dominio           Puerto   Ruta del recurso   Parámetro  Ancla</code></pre>
+
+      <ul>
+        <li><strong>Protocolo (https://)</strong> — Define cómo se transfieren los datos. HTTPS es la versión segura con cifrado TLS.</li>
+        <li><strong>Dominio (www.ejemplo.com)</strong> — Nombre legible. El DNS lo traduce a una dirección IP numérica.</li>
+        <li><strong>Puerto (:443)</strong> — Canal de comunicación. HTTP usa 80, HTTPS usa 443. Se omiten si son estándar.</li>
+        <li><strong>Ruta (/page/index.html)</strong> — Ubicación exacta del recurso dentro del servidor.</li>
+        <li><strong>Parámetros (?id=5)</strong> — Datos adicionales enviados al servidor con la solicitud GET.</li>
+        <li><strong>Ancla (#seccion)</strong> — Referencia a un elemento dentro de la misma página (solo en el navegador).</li>
+      </ul>
+    </article>
+  </section>
+
+  <section>
+    <h2>Los 5 pasos del simulador</h2>
+
+    <article>
+      <h3>Resumen del proceso completo</h3>
+      <ol>
+        <li>
+          <strong>El usuario ingresa una URL</strong> — El navegador recibe la dirección y la descompone en sus partes.
+        </li>
+        <li>
+          <strong>Petición HTTP</strong> — Se construye un mensaje HTTP y se envía al servidor por la red.
+        </li>
+        <li>
+          <strong>Procesamiento en el servidor</strong> — El servidor web recibe la solicitud, ejecuta la lógica y busca el recurso.
+        </li>
+        <li>
+          <strong>Respuesta HTTP</strong> — El servidor devuelve un código de estado más el contenido HTML.
+        </li>
+        <li>
+          <strong>Renderizado en el navegador</strong> — El navegador interpreta el HTML/CSS y draws la página en pantalla.
+        </li>
+      </ol>
+    </article>
+
+    <aside>
+      <strong>¿Qué es el DNS?</strong>
+      El DNS (Domain Name System) es la agenda telefónica de Internet.
+      Traduce nombres de dominio como <code>ejemplo.com</code>
+      a direcciones IP numéricas como <code>93.184.216.34</code>
+      que las máquinas usan para conectarse entre sí.
+    </aside>
+
+    <aside>
+      <strong>HTTP vs HTTPS</strong>
+      El protocolo HTTPS agrega una capa de cifrado TLS/SSL sobre HTTP. Todo el tráfico
+      entre el navegador y el servidor viaja encriptado, protegiendo datos
+      sensibles como contraseñas o tarjetas de crédito.
+    </aside>
+  </section>
+
+  <section>
+    <h2>Tabla de componentes de una URL</h2>
+
+    <article aria-labelledby="tabla">
+      <h2 id="tabla" hidden>Tabla</h2>
+      <div>
+        <table>
+          <caption>Tabla 1 — Componentes de una URL, ejemplo y si son obligatorios</caption>
+          <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Ejemplo</th>
+            <th>Descripción</th>
+            <th>¿Obligatorio?</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><code>Protocolo</code></td>
+            <td><code>https://</code></td>
+            <td>Define el método de comunicación entre cliente y servidor</td>
+            <td>Sí</td>
+          </tr>
+          <tr>
+            <td><code>Dominio</code></td>
+            <td><code>www.ejemplo.com</code></td>
+            <td>Nombre del servidor destino (se resuelve con DNS)</td>
+            <td>Sí</td>
+          </tr>
+          <tr>
+            <td><code>Puerto</code></td>
+            <td><code>:443</code></td>
+            <td>Canal de comunicación específico del servidor</td>
+            <td>Opcional</td>
+          </tr>
+          <tr>
+            <td><code>Ruta</code></td>
+            <td><code>/blog/articulo.html</code></td>
+            <td>Ubicación del recurso dentro del servidor</td>
+            <td>Opcional</td>
+          </tr>
+          <tr>
+            <td><code>Parámetros</code></td>
+            <td><code>?categoria=web</code></td>
+            <td>Datos adicionales enviados con la solicitud</td>
+            <td>Opcional</td>
+          </tr>
+          <tr>
+            <td><code>Ancla</code></td>
+            <td><code>#introduccion</code></td>
+            <td>Referencia a una sección específica en la página</td>
+            <td>Opcional</td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <nav>
+    <span>Inicio del simulador</span>
+    <a href="pages/http-request.html">Siguiente: Solicitud HTTP →</a>
+  </nav>
+</main>
+
+<footer>
+  <p>
+    Elaborado por José David Yerovi · Simulador Educativo · Desarrollo Web · UTPL &nbsp;|&nbsp;
+    <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">Validar con W3C</a>
+  </p>
+</footer>
+
+</body>
+</html>

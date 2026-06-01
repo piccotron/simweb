@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitud HTTP – SimWeb</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="../index.html">
+        <img src="../img/logo.svg" alt="SimulaWeb - Inicio del simulador educativo">
+      </a>
+      <ul>
+        <li><a href="../index.html">01 · URL</a></li>
+        <li><a href="http-request.html">02 · HTTP Request</a></li>
+        <li><a href="servidor.html">03 · Servidor</a></li>
+        <li><a href="respuesta.html">04 · Respuesta HTML5</a></li>
+        <li><a href="ejemplo.html">05 · Ejemplo práctico</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section>
+      <span>Paso 02 de 05</span>
+      <h1>La solicitud HTTP</h1>
+      <p>
+        Una vez que el navegador conoce la IP del servidor, construye un mensaje HTTP
+        y lo envía. Conoce los métodos disponibles y cómo se estructura la petición.
+      </p>
+    </section>
+
+    <figure>
+      <img src="../img/http-request.svg"
+           alt="Diagrama que muestra los métodos HTTP: GET, POST, PUT, DELETE y PATCH con el flujo de solicitud y respuesta entre cliente y servidor">
+      <figcaption>Figura 2 — Métodos HTTP y flujo cliente → servidor → cliente</figcaption>
+    </figure>
+
+    <section>
+      <h2>¿Qué es HTTP?</h2>
+
+      <article>
+        <p>
+          <strong>HTTP</strong> (HyperText Transfer Protocol) es el protocolo de comunicación
+          que define cómo los mensajes son formateados y transmitidos entre el navegador
+          (cliente) y el servidor web. Es un protocolo <strong>sin estado (stateless)</strong>:
+          cada solicitud es independiente; el servidor no recuerda solicitudes anteriores
+          sin el uso de <code>cookies</code> o <code>sessions</code>.
+        </p>
+
+        <h3>Estructura de una solicitud HTTP</h3>
+        <pre><code><span>GET</span> <span>/productos/lista.html</span> <span>HTTP/1.1</span>
+<span>Host:</span>            <span>www.tienda.com</span>
+<span>Accept:</span>          <span>text/html, application/xhtml+xml</span>
+<span>Accept-Language:</span> <span>es-EC, es;q=0.9</span>
+<span>Accept-Encoding:</span> <span>gzip, deflate, br</span>
+<span>Connection:</span>      <span>keep-alive</span>
+<span>User-Agent:</span>      <span>Mozilla/5.0 (Windows NT 10.0)</span>
+
+<span>↑ Línea de solicitud: método + ruta + versión HTTP</span>
+<span>↑ Cabeceras HTTP (headers)</span>
+<span>↑ En GET el cuerpo (body) va vacío</span></code></pre>
+
+        <aside>
+          <strong>HTTP/3 (desde 2022)</strong>
+          La versión más reciente usa el protocolo QUIC sobre UDP en lugar de TCP,
+          reduciendo la latencia y mejorando el rendimiento en conexiones inestables
+          como las redes móviles.
+        </aside>
+      </article>
+    </section>
+
+    <!-- Tabla de métodos -->
+    <section>
+      <h2>Métodos HTTP</h2>
+
+      <article aria-labelledby="metodos-http">
+        <h2 id="metodos-http" hidden>Métodos HTTP</h2>
+        <div>
+          <table>
+            <caption>Tabla 2 — Métodos HTTP: descripción, cuándo se usa e idempotencia</caption>
+            <thead>
+              <tr>
+                <th>Método</th>
+                <th>Descripción</th>
+                <th>Cuándo se usa</th>
+                <th>¿Tiene cuerpo?</th>
+                <th>Idempotente</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span>GET</span></td>
+                <td>Solicita un recurso sin modificarlo</td>
+                <td>Cargar páginas, búsquedas, navegar</td>
+                <td>No</td>
+                <td>✅ Sí</td>
+              </tr>
+              <tr>
+                <td><span>POST</span></td>
+                <td>Envía datos para crear un recurso nuevo</td>
+                <td>Formularios de registro, login, crear artículos</td>
+                <td>Sí</td>
+                <td>❌ No</td>
+              </tr>
+              <tr>
+                <td><span>PUT</span></td>
+                <td>Reemplaza completamente un recurso</td>
+                <td>Actualizar perfil completo, reemplazar archivo</td>
+                <td>Sí</td>
+                <td>✅ Sí</td>
+              </tr>
+              <tr>
+                <td><span>PATCH</span></td>
+                <td>Modifica parcialmente un recurso</td>
+                <td>Cambiar solo el email o el nombre de usuario</td>
+                <td>Sí</td>
+                <td>⚡ A veces</td>
+              </tr>
+              <tr>
+                <td><span>DELETE</span></td>
+                <td>Elimina un recurso del servidor</td>
+                <td>Borrar cuenta, eliminar publicación</td>
+                <td>No</td>
+                <td>✅ Sí</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- GET vs POST -->
+    <section>
+      <h2>GET vs POST en detalle</h2>
+
+      <section aria-labelledby="vs">
+        <h2 id="vs" hidden>VS</h2>
+
+        <article>
+          <h3>GET — solicitar datos</h3>
+          <ul>
+            <li>Los datos viajan en la URL: <code>?nombre=Juan&amp;edad=25</code></li>
+            <li>Visible en la barra de direcciones</li>
+            <li>Se puede guardar en favoritos e historial</li>
+            <li>Límite práctico de ~2000 caracteres</li>
+            <li>Nunca usar para datos sensibles</li>
+            <li>Cacheable por navegador y proxies</li>
+          </ul>
+        </article>
+
+        <article>
+          <h3>POST — Enviar datos</h3>
+          <ul>
+            <li>Los datos van en el cuerpo (body) del mensaje</li>
+            <li>No visible en la URL</li>
+            <li>No se guarda en favoritos directamente</li>
+            <li>Sin límite práctico de tamaño</li>
+            <li>Adecuado para formularios de login, pagos, archivos</li>
+            <li>No cacheable por defecto</li>
+          </ul>
+        </article>
+
+      </section>
+    </section>
+
+    <nav>
+      <a href="../index.html">← Anterior: URL</a>
+      <a href="servidor.html">Siguiente: Servidor →</a>
+    </nav>
+
+  </main>
+
+  <footer>
+    <p>
+      Elaborado por José David Yerovi · Simulador Educativo · Desarrollo Web · UTPL &nbsp;|&nbsp;
+      <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">Validar con W3C</a>
+    </p>
+  </footer>
+
+</body>
+</html>

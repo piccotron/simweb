@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ejemplo práctico: Mini página renderizada – SimWeb</title>
+  <link rel="icon" type="image/x-icon" href="../favicon.ico">
+</head>
+<body>
+
+  <header>
+    <nav>
+      <a href="../index.html">
+        <img src="../img/logo.svg" alt="SimulaWeb - Inicio del simulador educativo">
+      </a>
+      <ul>
+        <li><a href="../index.html">01 · URL</a></li>
+        <li><a href="http-request.html">02 · HTTP Request</a></li>
+        <li><a href="servidor.html">03 · Servidor</a></li>
+        <li><a href="respuesta.html">04 · Respuesta HTML5</a></li>
+        <li><a href="ejemplo.html">05 · Ejemplo práctico</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <span>Paso 05 de 05 · Final</span>
+      <h1>Ejemplo práctico: Mini página renderizada</h1>
+      <p>
+        Todo lo aprendido en acción. Esta página contiene una mini web con todos
+        los elementos obligatorios usando HTML5 semántico: imagen, lista, texto,
+        tabla y formulario.
+      </p>
+    </section>
+
+    <section aria-labelledby="mini-pagina">
+      <h2 id="mini-pagina">Mini página HTML5 completa</h2>
+      <article>
+        <header>
+          <h2>Aprende Desarrollo Web</h2>
+          <p>
+            Publicado el <time datetime="2025-05-29">29 de mayo de 2025</time>
+            por el equipo de SimWeb.
+          </p>
+        </header>
+
+        <section aria-labelledby="tecnologia-web">
+          <h3 id="tecnologia-web">Tecnologías web modernas</h3>
+
+          <figure>
+            <img src="../img/mini-pagina.svg"
+                 alt="Captura de pantalla de un navegador con una página HTML5 renderizada, mostrando header, nav, main, article y footer correctamente etiquetados">
+            <figcaption>Figura 6 — Página HTML5 bien estructurada vista desde el navegador</figcaption>
+          </figure>
+
+          <p>
+            El desarrollo web moderno combina <strong>HTML5</strong> para la estructura,
+            <strong>CSS3</strong> para los estilos y <strong>JavaScript</strong> para la
+            interactividad. Juntos forman la tríada fundamental del desarrollo frontend.
+          </p>
+        </section>
+
+        <section>
+          <h3>Habilidades del desarrollador web</h3>
+          <p>Para construir sitios web modernos necesitas dominar:</p>
+          <ul>
+            <li><strong>HTML5</strong> — Estructura semántica del contenido</li>
+            <li><strong>CSS3</strong> — Diseño visual, animaciones y maquetación (Flexbox, Grid)</li>
+            <li><strong>JavaScript</strong> — Interactividad y lógica en el cliente</li>
+            <li><strong>HTTP / HTTPS</strong> — Protocolo de comunicación web</li>
+            <li><strong>Git</strong> — Control de versiones del código fuente</li>
+            <li><strong>Accesibilidad (a11y)</strong> — Sitios usables para todas las personas</li>
+            <li><strong>Diseño responsivo</strong> — Adaptación a todos los tamaños de pantalla</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>Comparativa de tecnologías frontend</h3>
+          <p>Las siguientes tecnologías son las más utilizadas en el desarrollo web actual:</p>
+
+          <div>
+            <table>
+              <caption>Tabla 6 — Tecnologías frontend: rol, dificultad y popularidad</caption>
+              <thead>
+                <tr>
+                  <th>Tecnología</th>
+                  <th>Rol</th>
+                  <th>Dificultad</th>
+                  <th>Uso en la web</th>
+                  <th>Versión actual</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>HTML5</strong></td>
+                  <td>Estructura y semántica</td>
+                  <td>⭐ Básico</td>
+                  <td>100% (universal)</td>
+                  <td>Living Standard</td>
+                </tr>
+                <tr>
+                  <td><strong>CSS3</strong></td>
+                  <td>Estilos y diseño visual</td>
+                  <td>Intermedio</td>
+                  <td>100% (universal)</td>
+                  <td>CSS Level 3 / 4</td>
+                </tr>
+                <tr>
+                  <td><strong> JavaScript</strong></td>
+                  <td>Interactividad y lógica</td>
+                  <td>Avanzado</td>
+                  <td>98% de los sitios</td>
+                  <td>ES2024</td>
+                </tr>
+                <tr>
+                  <td><strong>React</strong></td>
+                  <td>Componentes UI (SPA)</td>
+                  <td>⭐⭐⭐ Avanzado</td>
+                  <td>~40% del mercado</td>
+                  <td>v19.0</td>
+                </tr>
+                <tr>
+                  <td><strong>TypeScript</strong></td>
+                  <td>JS con tipado estático</td>
+                  <td>⭐⭐⭐ Avanzado</td>
+                  <td>78% de proyectos</td>
+                  <td>v5.x</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section aria-labelledby="formulario">
+          <h3 id="formulario">Formulario de contacto</h3>
+          <p>¿Tienes preguntas sobre desarrollo web? Completa el formulario y te responderemos.</p>
+
+          <form method="POST" action="#">
+
+            <section aria-labelledby="formulario-interno">
+              <h2 id="formulario-interno" hidden>Datos del formulario</h2>
+
+              <p>
+                <label for="nombre">Nombre completo</label>
+                <input type="text"
+                       id="nombre"
+                       name="nombre"
+                       placeholder="Ej: María García"
+                       autocomplete="name"
+                       required>
+              </p>
+
+              <p>
+                <label for="email">Correo electrónico</label>
+                <input type="email"
+                       id="email"
+                       name="email"
+                       placeholder="tucorreo@ejemplo.com"
+                       autocomplete="email"
+                       required>
+              </p>
+
+              <p>
+                <label for="tema">Tema de consulta</label>
+                <select id="tema" name="tema" required>
+                  <option value="" disabled selected>Selecciona un tema…</option>
+                  <option value="html">HTML5 y semántica</option>
+                  <option value="css">CSS3 y diseño</option>
+                  <option value="javascript">JavaScript</option>
+                  <option value="http">Protocolo HTTP</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </p>
+
+              <p>
+                <label for="nivel">Nivel de experiencia</label>
+                <select id="nivel" name="nivel">
+                  <option value="principiante">Principiante</option>
+                  <option value="intermedio" selected>Intermedio</option>
+                  <option value="avanzado">Avanzado</option>
+                </select>
+              </p>
+
+              <p>
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje"
+                          name="mensaje"
+                          placeholder="Escribe tu pregunta o comentario aquí..."
+                          required></textarea>
+              </p>
+
+              <p>
+                <label style="flex-direction: row; display: flex; align-items: center; gap: 0.5rem; font-weight: normal;">
+                  <input type="checkbox" name="acepto" style="width: auto;" required>
+                  Acepto el tratamiento de mis datos personales
+                </label>
+              </p>
+
+              <p>
+                <button type="submit">✉ Enviar mensaje</button>
+              </p>
+
+            </section>
+
+          </form>
+        </section>
+
+        <footer>
+          <address>
+            Desarrollado por estudiante de Tecnologías de la Información ·
+            <a href="mailto:jdyerovi@utpl.edu.ec">jdyerovi@utpl.edu.ec</a>
+          </address>
+          <p>&copy; <time datetime="2025">2025</time> SimWeb · Todos los derechos reservados</p>
+        </footer>
+
+      </article>
+    </section>
+
+    <section aria-labelledby="estructura-html">
+      <h2 id="estructura-html">Estructura HTML del ejemplo (simplificado)</h2>
+
+      <article aria-labelledby="pagina-demo">
+        <h2 id="pagina-demo" hidden>Página Demo</h2>
+        <pre><code><span>&lt;!-- Página demo: todos los elementos requeridos --&gt;</span>
+        <span>&lt;article&gt;</span>
+
+        <span>&lt;header&gt;</span>
+          <span>&lt;h2&gt;</span>Aprende Desarrollo Web<span>&lt;/h2&gt;</span>
+          <span>&lt;time</span> <span>datetime</span>=<span>"2025-05-29"</span><span>&gt;</span>29 de mayo de 2025<span>&lt;/time&gt;</span>
+        <span>&lt;/header&gt;</span>
+
+        <span>&lt;!-- IMAGEN con figure/figcaption --&gt;</span>
+        <span>&lt;section&gt;</span>
+          <span>&lt;figure&gt;</span>
+            <span>&lt;img</span> <span>src</span>=<span>"img/mini-pagina.svg"</span> <span>alt</span>=<span>"descripción"</span><span>&gt;</span>
+            <span>&lt;figcaption&gt;</span>Leyenda de la imagen<span>&lt;/figcaption&gt;</span>
+          <span>&lt;/figure&gt;</span>
+        <span>&lt;/section&gt;</span>
+
+        <span>&lt;!-- LISTA no ordenada --&gt;</span>
+        <span>&lt;section&gt;</span>
+          <span>&lt;ul&gt;</span>
+            <span>&lt;li&gt;</span>HTML5 — Estructura semántica<span>&lt;/li&gt;</span>
+            <span>&lt;li&gt;</span>CSS3 — Diseño visual<span>&lt;/li&gt;</span>
+          <span>&lt;/ul&gt;</span>
+        <span>&lt;/section&gt;</span>
+
+        <span>&lt;!-- TABLA con caption, thead y tbody --&gt;</span>
+        <span>&lt;section&gt;</span>
+          <span>&lt;table&gt;</span>
+            <span>&lt;caption&gt;</span>Comparativa de tecnologías<span>&lt;/caption&gt;</span>
+            <span>&lt;thead&gt;&lt;tr&gt;&lt;th&gt;</span>Tecnología<span>&lt;/th&gt;…&lt;/tr&gt;&lt;/thead&gt;</span>
+            <span>&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;</span>HTML5<span>&lt;/td&gt;…&lt;/tr&gt;&lt;/tbody&gt;</span>
+          <span>&lt;/table&gt;</span>
+        <span>&lt;/section&gt;</span>
+
+  <span>&lt;!-- FORMULARIO con label/input/select/textarea --&gt;</span>
+  <span>&lt;section&gt;</span>
+    <span>&lt;form</span> <span>method</span>=<span>"POST"</span> <span>action</span>=<span>"#"</span><span>&gt;</span>
+      <span>&lt;label</span> <span>for</span>=<span>"nombre"</span><span>&gt;</span>Nombre<span>&lt;/label&gt;</span>
+      <span>&lt;input</span> <span>type</span>=<span>"text"</span> <span>id</span>=<span>"nombre"</span> <span>required</span><span>&gt;</span>
+      <span>&lt;button</span> <span>type</span>=<span>"submit"</span><span>&gt;</span>Enviar<span>&lt;/button&gt;</span>
+    <span>&lt;/form&gt;</span>
+  <span>&lt;/section&gt;</span>
+
+  <span>&lt;footer&gt;</span>
+    <span>&lt;address&gt;</span>Contacto: email@ejemplo.com<span>&lt;/address&gt;</span>
+  <span>&lt;/footer&gt;</span>
+
+<span>&lt;/article&gt;</span></code></pre>
+      </article>
+    </section>
+
+    <nav>
+      <a href="respuesta.html">← Anterior: Respuesta HTML5</a>
+      <a href="../index.html">🏠 Volver al inicio</a>
+    </nav>
+  </main>
+
+  <footer>
+    <p>
+      Elaborado por José David Yerovi · Simulador Educativo · Desarrollo Web · UTPL &nbsp;|&nbsp;
+      <a href="https://validator.w3.org/" target="_blank" rel="noopener noreferrer">Validar con W3C</a>
+    </p>
+  </footer>
+
+</body>
+</html>
